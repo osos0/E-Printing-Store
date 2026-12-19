@@ -1,0 +1,119 @@
+.featured-carousel {
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+}
+
+.featured-carousel__viewport {
+  position: relative;
+}
+
+.featured-carousel__slides {
+  display: grid;
+  overflow: hidden;
+}
+
+.featured-carousel__slide {
+  grid-area: 1 / 1;
+  width: 100%;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 300ms ease,
+    visibility 300ms ease;
+}
+
+.featured-carousel__slide.is-active {
+  visibility: visible;
+  opacity: 1;
+}
+
+.featured-carousel__slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.featured-carousel__indicators {
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: 50%;
+  bottom: 1rem;
+  display: flex;
+  gap: 0.5rem;
+  transform: translateX(-50%);
+}
+
+.featured-carousel__indicators button {
+  width: 0.65rem;
+  height: 0.65rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.featured-carousel__indicators button.is-active {
+  opacity: 1;
+}
+
+.featured-carousel__cta {
+  position: absolute;
+  z-index: 1;
+  bottom: 1rem;
+  left: 1rem;
+  padding: 0.65rem 1.25rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: #fff;
+  color: #222;
+  font: inherit;
+  cursor: pointer;
+}
+
+.featured-carousel__control {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 90%);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.featured-carousel__control--previous {
+  inset-inline-start: 1rem;
+}
+
+.featured-carousel__control--next {
+  inset-inline-end: 1rem;
+}
+
+.featured-carousel__control span {
+  width: 0.65rem;
+  height: 0.65rem;
+  border: solid currentColor;
+}
+
+.featured-carousel__control--previous span {
+  border-width: 2px 0 0 2px;
+  transform: translateX(0.125rem) rotate(-45deg);
+}
+
+.featured-carousel__control--next span {
+  border-width: 0 2px 2px 0;
+  transform: translateX(-0.125rem) rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-carousel__slide {
+    transition: none;
+  }
+}
