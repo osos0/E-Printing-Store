@@ -1,13 +1,16 @@
 import { useState } from "react";
-import firstSlide from "../imgs/curs/boy-web-00.webp";
-import SecondSlide from "../imgs/curs/mug-web-00.webp";
 import shirtSlide from "../imgs/curs/boy-web-00.webp";
+import shirtMobSlide from "../imgs/curs/boy-mob-00.webp";
+import cupSlide from "../imgs/curs/mug-web-00.webp";
+import cupMobSlide from "../imgs/curs/mug-mob-00.webp";
+import girlBag from "../imgs/curs/girl-bag-web.webp";
+import girlBagMob from "../imgs/curs/girl-bag-mob.webp";
 
 const Carousel = () => {
   const slides = [
-    { image: firstSlide, alt: "Featured product" },
-    { image: SecondSlide, alt: "Printed mug" },
-    { image: shirtSlide, alt: "Printed T-shirt" },
+    { image: cupSlide, mobileImage: cupMobSlide, alt: "Printed mug" },
+    { image: shirtSlide, mobileImage: shirtMobSlide, alt: "Printed T-shirt" },
+    { image: girlBag, mobileImage: girlBagMob, alt: "Printed bag" },
   ];
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -34,7 +37,10 @@ const Carousel = () => {
               aria-hidden={index !== activeIndex}
               key={slide.alt}
             >
-              <img src={slide.image} alt={slide.alt} />
+              <picture>
+                <source media="(max-width: 600px)" srcSet={slide.mobileImage} />
+                <img src={slide.image} alt={slide.alt} />
+              </picture>
             </div>
           ))}
         </div>

@@ -1,0 +1,5 @@
+@use "category-page-layout" as category-page;
+
+.category-page--mugs {
+  @include category-page.styles;
+}

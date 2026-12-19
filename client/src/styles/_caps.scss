@@ -1,0 +1,5 @@
+@use "category-page-layout" as category-page;
+
+.category-page--caps {
+  @include category-page.styles;
+}
