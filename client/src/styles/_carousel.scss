@@ -45,6 +45,22 @@
   transform: translateX(-50%);
 }
 
+.featured-carousel__rotation-toggle {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+  padding: 0.4rem 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 90%);
+  color: $ink;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 .featured-carousel__indicators button {
   width: 0.65rem;
   height: 0.65rem;
@@ -104,6 +120,14 @@
   width: 0.65rem;
   height: 0.65rem;
   border: solid currentColor;
+}
+
+.featured-carousel__rotation-toggle:focus-visible,
+.featured-carousel__indicators button:focus-visible,
+.featured-carousel__control:focus-visible,
+.featured-carousel__cta:focus-visible {
+  outline: 2px solid $purple-dark;
+  outline-offset: 3px;
 }
 
 .featured-carousel__control--previous span {

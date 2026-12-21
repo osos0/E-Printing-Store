@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import shirtSlide from "../imgs/curs/boy-web-00.webp";
 import shirtMobSlide from "../imgs/curs/boy-mob-00.webp";
 import cupSlide from "../imgs/curs/mug-web-00.webp";
@@ -12,7 +12,26 @@ const Carousel = () => {
     { image: shirtSlide, mobileImage: shirtMobSlide, alt: "Printed T-shirt" },
     { image: girlBag, mobileImage: girlBagMob, alt: "Printed bag" },
   ];
+  const prefersReducedMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isRotationEnabled, setIsRotationEnabled] = useState(
+    !prefersReducedMotion
+  );
+  const [isHovered, setIsHovered] = useState(false);
+
+  useEffect(() => {
+    if (!isRotationEnabled || isHovered || slides.length < 2) {
+      return undefined;
+    }
+
+    const intervalId = window.setInterval(() => {
+      setActiveIndex((currentIndex) => (currentIndex + 1) % slides.length);
+    }, 5000);
+
+    return () => window.clearInterval(intervalId);
+  }, [isHovered, isRotationEnabled, slides.length]);
 
   const moveToSlide = (index) => {
     setActiveIndex((index + slides.length) % slides.length);
@@ -26,6 +45,8 @@ const Carousel = () => {
         role="region"
         aria-roledescription="carousel"
         aria-label="Featured products"
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
       >
         <div className="featured-carousel__slides">
           {slides.map((slide, index) => (
@@ -44,6 +65,19 @@ const Carousel = () => {
             </div>
           ))}
         </div>
+        <button
+          type="button"
+          className="featured-carousel__rotation-toggle"
+          aria-label={
+            isRotationEnabled
+              ? "Pause automatic slide rotation"
+              : "Start automatic slide rotation"
+          }
+          aria-pressed={isRotationEnabled}
+          onClick={() => setIsRotationEnabled((enabled) => !enabled)}
+        >
+          {isRotationEnabled ? "Pause" : "Play"}
+        </button>
         <div
           className="featured-carousel__indicators"
           aria-label="Choose a slide"
