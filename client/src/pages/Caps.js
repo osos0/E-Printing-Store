@@ -1,8 +1,7 @@
 import capImage from "../imgs/03-caps/proudecteTypes/your-Design-here.jpg";
 import capDesignOne from "../imgs/03-caps/proudecteTypes/01.jpg";
 import capDesignTwo from "../imgs/03-caps/proudecteTypes/02.jpg";
-import capGalleryImage from "../imgs/03-caps/gallery/02.jpg";
-import GalleryTshirts from "../components/gallerytshirts";
+import GalleryCaps from "../components/gallerycaps";
 import ProductCatalog from "../components/ProductCatalog";
 
 const products = [
@@ -29,13 +28,6 @@ const products = [
   },
 ];
 
-const galleryProducts = Array.from({ length: 8 }, (_, index) => ({
-  id: index + 1,
-  name: `Cap Gallery Design ${index + 1}`,
-  image: capGalleryImage,
-  imageAlt: "Cap gallery design",
-}));
-
 export default function Caps() {
   return (
     <>
@@ -44,7 +36,7 @@ export default function Caps() {
         description="Discover caps made personal with custom prints and designs."
         products={products}
       />
-      <GalleryTshirts products={galleryProducts} />
+      <GalleryCaps />
     </>
   );
 }

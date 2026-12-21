@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import GalleryTshirts from "../components/gallerytshirts";
+import ProductGallery from "../components/ProductGallery";
 
 const products = Array.from({ length: 5 }, (_, index) => ({
   id: index + 1,
@@ -8,7 +8,7 @@ const products = Array.from({ length: 5 }, (_, index) => ({
 }));
 
 test("shows more than four designs and can collapse the gallery", () => {
-  render(<GalleryTshirts products={products} />);
+  render(<ProductGallery products={products} />);
 
   const gallery = screen.getByRole("list", { name: "Product designs" });
   expect(within(gallery).getAllByRole("listitem")).toHaveLength(4);
@@ -26,7 +26,7 @@ test("shows more than four designs and can collapse the gallery", () => {
 });
 
 test("renders nothing when there are no gallery products", () => {
-  const { container } = render(<GalleryTshirts />);
+  const { container } = render(<ProductGallery />);
 
   expect(container.firstChild).toBeNull();
 });

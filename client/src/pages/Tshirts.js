@@ -3,7 +3,6 @@ import ProductCatalog from "../components/ProductCatalog";
 import yourDesignImage from "../imgs/01-tshirts/proudecteTypes/you-Design-here.jpg";
 import firstTshirtImage from "../imgs/01-tshirts/proudecteTypes/01.png";
 import secondTshirtImage from "../imgs/01-tshirts/proudecteTypes/02.png";
-import galleryImage from "../imgs/01-tshirts/gallery/02.jpg";
 
 const products = [
   {
@@ -29,13 +28,6 @@ const products = [
   },
 ];
 
-const galleryProducts = Array.from({ length: 8 }, (_, index) => ({
-  id: index + 1,
-  name: `T-Shirt Gallery Design ${index + 1}`,
-  image: galleryImage,
-  imageAlt: "T-shirt gallery design",
-}));
-
 export default function Tshirts() {
   return (
     <>
@@ -44,7 +36,7 @@ export default function Tshirts() {
         description="Find your favorite custom-printed T-shirt"
         products={products}
       />
-      <GalleryTshirts products={galleryProducts} />
+      <GalleryTshirts />
     </>
   );
 }

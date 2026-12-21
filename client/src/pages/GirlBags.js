@@ -1,8 +1,7 @@
 import girlBagImage from "../imgs/04-girl-bags/proudecteTypes/your-design-here.jpg";
 import bagDesignOne from "../imgs/04-girl-bags/proudecteTypes/01.jpg";
 import bagDesignTwo from "../imgs/04-girl-bags/proudecteTypes/02.jpg";
-import girlBagGalleryImage from "../imgs/04-girl-bags/gallery/02.jpg";
-import GalleryTshirts from "../components/gallerytshirts";
+import GalleryGirlBags from "../components/gallerygirlbags";
 import ProductCatalog from "../components/ProductCatalog";
 
 const products = [
@@ -29,13 +28,6 @@ const products = [
   },
 ];
 
-const galleryProducts = Array.from({ length: 8 }, (_, index) => ({
-  id: index + 1,
-  name: `Bag Gallery Design ${index + 1}`,
-  image: girlBagGalleryImage,
-  imageAlt: "Bag gallery design",
-}));
-
 export default function GirlBags() {
   return (
     <>
@@ -44,7 +36,7 @@ export default function GirlBags() {
         description="Find a bag that stands out with our custom-printed designs."
         products={products}
       />
-      <GalleryTshirts products={galleryProducts} />
+      <GalleryGirlBags />
     </>
   );
 }

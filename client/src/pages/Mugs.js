@@ -2,8 +2,7 @@ import mugImage from "../imgs/02-mugs/proudecteTypes/your-Design-here.jpg";
 import mugDesignOne from "../imgs/02-mugs/proudecteTypes/01.png";
 import mugDesignTwo from "../imgs/02-mugs/proudecteTypes/02.png";
 import mugDesignThree from "../imgs/02-mugs/proudecteTypes/03.jpg";
-import mugGalleryImage from "../imgs/02-mugs/gallery/02.jpg";
-import GalleryTshirts from "../components/gallerytshirts";
+import GalleryMugs from "../components/gallerymugs";
 import ProductCatalog from "../components/ProductCatalog";
 
 const products = [
@@ -37,13 +36,6 @@ const products = [
   },
 ];
 
-const galleryProducts = Array.from({ length: 8 }, (_, index) => ({
-  id: index + 1,
-  name: `Mug Gallery Design ${index + 1}`,
-  image: mugGalleryImage,
-  imageAlt: "Mug gallery design",
-}));
-
 export default function Mugs() {
   return (
     <>
@@ -52,7 +44,7 @@ export default function Mugs() {
         description="Make every coffee break yours with our custom-printed mugs."
         products={products}
       />
-      <GalleryTshirts products={galleryProducts} />
+      <GalleryMugs />
     </>
   );
 }
