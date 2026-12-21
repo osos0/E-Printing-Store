@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import Carousel from "./Carousel";
+import Carousel from "../components/Carousel";
 
 test("carousel controls and indicators select the active slide", () => {
   render(<Carousel />);

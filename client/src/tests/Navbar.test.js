@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import Navbar from "./Navbar";
+import Navbar from "../components/Navbar";
 
 test("opens the mobile navigation and closes it after selecting a link", () => {
   render(<Navbar />);

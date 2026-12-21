@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-export default function CategoryPage({ title, description, image, variant }) {
+export default function CatgoyCom({ title, description, image, variant }) {
   return (
     <main className={`category-page category-page--${variant}`}>
       <section className="category-page__hero" aria-labelledby="category-page-title">
