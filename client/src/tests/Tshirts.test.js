@@ -32,7 +32,7 @@ test("repeats the single gallery image in the initial gallery", () => {
   expect(screen.getByRole("button", { name: "See More ↓" })).toBeTruthy();
 });
 
-test("updates wishlist and cart controls", () => {
+test("updates wishlist and hides cart controls", () => {
   render(<Tshirts />);
 
   fireEvent.click(
@@ -44,7 +44,22 @@ test("updates wishlist and cart controls", () => {
       .getAttribute("aria-pressed")
   ).toBe("true");
 
-  fireEvent.click(screen.getAllByRole("button", { name: "Add to cart" })[0]);
-  expect(screen.getByRole("status", { name: "Shopping cart, 1 items" })).toBeTruthy();
-  expect(screen.getByText("Your Design Here added to cart.")).toBeTruthy();
+  expect(screen.queryByRole("button", { name: "Add to cart" })).toBeNull();
+  expect(
+    screen.queryByRole("status", { name: /Shopping cart/ })
+  ).toBeNull();
+});
+
+test("links each product to its detail route", () => {
+  render(<Tshirts />);
+
+  expect(
+    screen.getByRole("link", { name: "View Your Design Here" }).getAttribute("href")
+  ).toBe("/shop/t-shirts/MAN/Standard/1");
+  expect(
+    screen.getByRole("link", { name: "View T-Shirt Design 01" }).getAttribute("href")
+  ).toBe("/shop/t-shirts/MAN/Standard/2");
+  expect(
+    screen.getByRole("link", { name: "View T-Shirt Design 02" }).getAttribute("href")
+  ).toBe("/shop/t-shirts/MAN/Standard/3");
 });

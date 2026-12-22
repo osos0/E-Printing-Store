@@ -4,9 +4,13 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import Tshirts from "./pages/Tshirts";
+import TshirtsDynamic from "./pages/TshirtsDynamic";
 import Mugs from "./pages/Mugs";
+import MugsDynamic from "./pages/MugsDynamic";
 import Caps from "./pages/Caps";
+import CapsDynamic from "./pages/CapsDynamic";
 import GirlBags from "./pages/GirlBags";
+import GirlBagsDynamic from "./pages/GirlBagsDynamic";
 
 function App() {
   return (
@@ -15,10 +19,25 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/shop/t-shirts" element={<Tshirts />} />
+        <Route
+          path="/shop/t-shirts/:gender/:typo/:id"
+          element={<TshirtsDynamic />}
+        />
         <Route path="/shop/mugs" element={<Mugs />} />
+        <Route
+          path="/shop/mugs/:gender/:typo/:id"
+          element={<MugsDynamic />}
+        />
         <Route path="/shop/caps" element={<Caps />} />
-        <Route path="/shop/accessories" element={<Caps />} />
+        <Route
+          path="/shop/caps/:gender/:typo/:id"
+          element={<CapsDynamic />}
+        />
         <Route path="/shop/girl-bags" element={<GirlBags />} />
+        <Route
+          path="/shop/girl-bags/:gender/:typo/:id"
+          element={<GirlBagsDynamic />}
+        />
       </Routes>
       <Footer />
     </BrowserRouter>

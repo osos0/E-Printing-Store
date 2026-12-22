@@ -1,7 +1,12 @@
 import { useMemo, useState } from "react";
 import { Heart, Search, ShoppingCart } from "lucide-react";
 
-export default function ProductCatalog({ title, description, products }) {
+export default function ProductCatalog({
+  title,
+  description,
+  products,
+  showCart = true,
+}) {
   const [searchTerm, setSearchTerm] = useState("");
   const [wishlist, setWishlist] = useState([]);
   const [cart, setCart] = useState([]);
@@ -50,14 +55,16 @@ export default function ProductCatalog({ title, description, products }) {
             />
           </label>
 
-          <div
-            className="products-cart"
-            role="status"
-            aria-label={`Shopping cart, ${cart.length} items`}
-          >
-            <ShoppingCart size={23} aria-hidden="true" />
-            <span>{cart.length}</span>
-          </div>
+          {showCart && (
+            <div
+              className="products-cart"
+              role="status"
+              aria-label={`Shopping cart, ${cart.length} items`}
+            >
+              <ShoppingCart size={23} aria-hidden="true" />
+              <span>{cart.length}</span>
+            </div>
+          )}
         </div>
       </header>
 
@@ -83,22 +90,36 @@ export default function ProductCatalog({ title, description, products }) {
                 </button>
 
                 <div className="product-image">
-                  <img src={product.image} alt={product.imageAlt} />
+                  {product.href ? (
+                    <a href={product.href} aria-label={`View ${product.name}`}>
+                      <img src={product.image} alt={product.imageAlt} />
+                    </a>
+                  ) : (
+                    <img src={product.image} alt={product.imageAlt} />
+                  )}
                 </div>
 
                 <div className="product-info">
-                  <h2>{product.name}</h2>
+                  <h2>
+                    {product.href ? (
+                      <a href={product.href}>{product.name}</a>
+                    ) : (
+                      product.name
+                    )}
+                  </h2>
                   <div className="product-bottom">
                     <span className="product-price">
                       ${product.price.toFixed(2)}
                     </span>
-                    <button
-                      type="button"
-                      className="add-btn"
-                      onClick={() => addToCart(product)}
-                    >
-                      Add to cart
-                    </button>
+                    {showCart && (
+                      <button
+                        type="button"
+                        className="add-btn"
+                        onClick={() => addToCart(product)}
+                      >
+                        Add to cart
+                      </button>
+                    )}
                   </div>
                 </div>
               </li>
@@ -111,9 +132,11 @@ export default function ProductCatalog({ title, description, products }) {
         </p>
       )}
 
-      <p className="visually-hidden" aria-live="polite">
-        {cartMessage}
-      </p>
+      {showCart && (
+        <p className="visually-hidden" aria-live="polite">
+          {cartMessage}
+        </p>
+      )}
     </main>
   );
 }

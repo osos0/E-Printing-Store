@@ -1,0 +1,522 @@
+@use "../styles/vars" as *;
+
+.customize-page {
+  width: min(100% - 2rem, 75rem);
+  margin: 2rem auto 4rem;
+  color: $ink;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+
+  .customize-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.2rem, 3vw, 1.7rem);
+      font-weight: 800;
+      text-align: center;
+    }
+
+    button,
+    .customize-back-link {
+      display: grid;
+      width: 2.8rem;
+      height: 2.8rem;
+      flex-shrink: 0;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: $ink;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .customize-favorite.selected {
+      color: $cart-alert;
+    }
+  }
+
+  .customize-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .customize-design-area {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    min-height: 30rem;
+    padding: 1.5rem;
+    border: 1px solid $border;
+    border-radius: 1.5rem;
+    background: $soft;
+  }
+
+  .customize-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    flex-shrink: 0;
+
+    button {
+      display: flex;
+      width: 4rem;
+      height: 4rem;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      border: 1px solid $border;
+      border-radius: 0.85rem;
+      background: $white;
+      color: $ink;
+      cursor: pointer;
+      transition: 180ms ease;
+
+      span {
+        font-size: 0.7rem;
+        font-weight: 600;
+      }
+
+      &:hover,
+      &.active {
+        border-color: $purple;
+        color: $purple;
+        background: rgba($purple, 0.08);
+      }
+    }
+  }
+
+  .customize-preview {
+    position: relative;
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    min-height: 26rem;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: radial-gradient(circle at center, #ffffff 0%, #f0e9ff 75%);
+  }
+
+  .preview-shirt {
+    display: block;
+    width: 100%;
+    max-width: 32rem;
+    max-height: 26rem;
+    object-fit: contain;
+    transition: background-color 200ms ease;
+  }
+
+  .preview-text {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    width: 45%;
+    transform: translate(-50%, -50%);
+    color: #171329;
+    font-size: clamp(1rem, 2.5vw, 2rem);
+    font-weight: 800;
+    text-align: center;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+  }
+
+  .preview-uploaded-image {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    width: 25%;
+    max-height: 25%;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .preview-sticker {
+    position: absolute;
+    top: 20%;
+    right: 20%;
+    font-size: 2.5rem;
+    pointer-events: none;
+  }
+
+  .sticker-panel {
+    position: absolute;
+    z-index: 2;
+    bottom: 1.5rem;
+    left: 6.5rem;
+    max-width: calc(100% - 8rem);
+    padding: 1rem;
+    border: 1px solid $border;
+    border-radius: 1rem;
+    background: $white;
+    box-shadow: 0 4px 15px rgba($ink, 0.06);
+  }
+
+  .panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+
+    h2 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    button {
+      display: grid;
+      width: 2rem;
+      height: 2rem;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: $soft;
+      cursor: pointer;
+    }
+  }
+
+  .sticker-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+
+    button {
+      display: grid;
+      width: 2.8rem;
+      height: 2.8rem;
+      place-items: center;
+      border: 1px solid $border;
+      border-radius: 0.7rem;
+      background: $soft;
+      font-size: 1.4rem;
+      cursor: pointer;
+
+      &:hover,
+      &[aria-pressed="true"] {
+        border-color: $purple;
+      }
+    }
+  }
+
+  .customize-options {
+    display: flex;
+    flex-direction: column;
+    gap: 1.3rem;
+    padding: 1.4rem;
+    border: 1px solid $border;
+    border-radius: 1.2rem;
+    background: $white;
+    box-shadow: 0 4px 15px rgba($ink, 0.05);
+  }
+
+  .customize-action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+
+    button {
+      display: flex;
+      min-height: 3rem;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.7rem;
+      border-radius: 0.8rem;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 180ms ease;
+
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+      }
+    }
+
+    .add-text-btn {
+      border: 1px solid $purple;
+      background: $purple;
+      color: $white;
+
+      &:hover:not(:disabled) {
+        background: $purple-dark;
+      }
+    }
+
+    .upload-image-btn {
+      border: 1px solid $border;
+      background: $white;
+      color: $ink;
+
+      &:hover {
+        border-color: $purple;
+        color: $purple;
+      }
+    }
+  }
+
+  .customize-file-input {
+    display: none;
+  }
+
+  .customize-text-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid $border;
+      border-radius: 0.8rem;
+      outline: none;
+      background: $white;
+      color: $ink;
+      font: inherit;
+
+      &:focus {
+        border-color: $purple;
+        box-shadow: 0 0 0 3px rgba($purple, 0.1);
+      }
+
+      &::placeholder {
+        color: $muted;
+      }
+    }
+  }
+
+  .customize-error {
+    margin: 0;
+    color: $cart-alert;
+  }
+
+  .uploaded-image-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 0.7rem;
+    background: $soft;
+    color: $ink;
+    font-size: 0.85rem;
+
+    span {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      gap: 0.5rem;
+      overflow-wrap: anywhere;
+    }
+
+    button {
+      flex-shrink: 0;
+      border: 0;
+      background: transparent;
+      color: $cart-alert;
+      cursor: pointer;
+    }
+  }
+
+  .shirt-color-section {
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+  }
+
+  .shirt-colors {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .shirt-color {
+    width: 2.2rem;
+    height: 2.2rem;
+    flex-shrink: 0;
+    border: 2px solid $border;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 180ms ease;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+
+    &.selected {
+      outline: 2px solid $purple;
+      outline-offset: 3px;
+    }
+  }
+
+  .customize-product-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid $border;
+    border-bottom: 1px solid $border;
+
+    h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1rem;
+    }
+
+    p {
+      margin: 0;
+      color: $muted;
+      font-size: 0.85rem;
+    }
+
+    strong {
+      color: $purple;
+      font-size: 1.2rem;
+      white-space: nowrap;
+    }
+  }
+
+  .customize-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: $purple;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  a:focus-visible {
+    outline: 2px solid $purple-dark;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 768px) {
+    .customize-design-area {
+      min-height: 25rem;
+      padding: 1rem;
+    }
+
+    .customize-preview {
+      min-height: 22rem;
+    }
+
+    .preview-shirt {
+      max-height: 22rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    width: min(100% - 1.5rem, 75rem);
+    margin-top: 1rem;
+
+    .customize-header {
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+
+      h1 {
+        font-size: 1.05rem;
+      }
+
+      button,
+      .customize-back-link {
+        width: 2.2rem;
+        height: 2.2rem;
+      }
+    }
+
+    .customize-design-area {
+      gap: 0.5rem;
+      min-height: 22rem;
+      padding: 0.6rem;
+      border-radius: 1rem;
+    }
+
+    .customize-toolbar {
+      gap: 0.5rem;
+
+      button {
+        width: 3.2rem;
+        height: 3.5rem;
+        border-radius: 0.7rem;
+
+        span {
+          font-size: 0.65rem;
+        }
+      }
+    }
+
+    .customize-preview {
+      min-height: 20rem;
+    }
+
+    .preview-shirt {
+      max-height: 19rem;
+    }
+
+    .preview-text {
+      font-size: 1.1rem;
+    }
+
+    .preview-sticker {
+      font-size: 1.8rem;
+    }
+
+    .sticker-panel {
+      right: 0.6rem;
+      bottom: 0.6rem;
+      left: 4rem;
+      max-width: none;
+    }
+
+    .customize-options {
+      gap: 1.2rem;
+      padding: 1rem;
+    }
+
+    .customize-action-buttons {
+      gap: 0.5rem;
+
+      button {
+        font-size: 0.75rem;
+      }
+    }
+
+    .shirt-colors {
+      gap: 0.8rem;
+    }
+
+    .shirt-color {
+      width: 2rem;
+      height: 2rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .customize-page *,
+  .customize-page *::before,
+  .customize-page *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
