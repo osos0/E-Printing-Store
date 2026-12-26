@@ -1,5 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./styles/main.scss";
+import FloatingActions from "./components/FloatingActions";
+import SocialBar from "./components/SocialBar";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -16,6 +18,7 @@ import Cart from "./pages/Cart";
 function App() {
   return (
     <BrowserRouter className="App">
+      <SocialBar />
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -42,6 +45,7 @@ function App() {
         <Route path="/cart" element={<Cart />} />
       </Routes>
       <Footer />
+      <FloatingActions />
     </BrowserRouter>
   );
 }
