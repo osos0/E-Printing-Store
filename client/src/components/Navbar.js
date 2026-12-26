@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { selectCartCount } from "../store/cartSlice";
 import {
   Search,
   ShoppingCart,
@@ -15,7 +18,7 @@ import {
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [cartCount] = useState(2);
+  const cartCount = useSelector(selectCartCount);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -65,14 +68,14 @@ export default function Navbar() {
             <Search size={23} strokeWidth={2.2} />
           </button>
 
-          <a
+          <Link
             className="navbar__icon-button navbar__cart"
-            href="/cart"
+            to="/cart"
             aria-label={`Cart with ${cartCount} items`}
           >
             <ShoppingCart size={23} strokeWidth={2.1} />
             {cartCount > 0 && <span className="navbar__cart-count">{cartCount}</span>}
-          </a>
+          </Link>
 
           <a className="navbar__icon-button navbar__account" href="/profile" aria-label="My account">
             <UserRound size={23} strokeWidth={2.1} />

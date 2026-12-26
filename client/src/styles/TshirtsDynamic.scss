@@ -94,6 +94,12 @@
     }
   }
 
+  .customize-toolbar button,
+  .customize-tools-grid button,
+  .sticker-panel button {
+    box-shadow: 0 4px 10px rgba($ink, 0.14);
+  }
+
   .customize-preview {
     position: relative;
     display: grid;
@@ -106,46 +112,83 @@
     background: radial-gradient(circle at center, #ffffff 0%, #f0e9ff 75%);
   }
 
+  .preview-shirt-stage {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    max-height: 26rem;
+    line-height: 0;
+  }
+
   .preview-shirt {
     display: block;
-    width: 100%;
-    max-width: 32rem;
+    width: auto;
+    max-width: 100%;
+    height: auto;
     max-height: 26rem;
     object-fit: contain;
+    filter: drop-shadow(0 1rem 1rem rgba($ink, 0.22));
     transition: background-color 200ms ease;
   }
 
-  .preview-text {
+  .preview-design-layer {
     position: absolute;
-    top: 40%;
-    left: 50%;
-    width: 45%;
+    inset: 0;
+    overflow: hidden;
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: 100% 100%;
+    -webkit-mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 100%;
+    pointer-events: none;
+  }
+
+  .design-element {
+    position: absolute;
+    z-index: 1;
     transform: translate(-50%, -50%);
-    color: #171329;
-    font-size: clamp(1rem, 2.5vw, 2rem);
+    cursor: grab;
+    line-height: 1.2;
+    touch-action: none;
+    user-select: none;
+    pointer-events: auto;
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    &:focus-visible {
+      outline: 2px dashed $purple-dark;
+      outline-offset: 3px;
+    }
+  }
+
+  .preview-text {
+    max-width: 80%;
     font-weight: 800;
     text-align: center;
     overflow-wrap: anywhere;
-    pointer-events: none;
+    mix-blend-mode: multiply;
   }
 
-  .preview-uploaded-image {
-    position: absolute;
-    top: 55%;
-    left: 50%;
-    width: 25%;
-    max-height: 25%;
-    object-fit: contain;
-    transform: translate(-50%, -50%);
-    pointer-events: none;
+  .preview-image-design {
+    max-width: 80%;
+    max-height: 60%;
+
+    img {
+      display: block;
+      width: 100%;
+      max-height: 60%;
+      object-fit: contain;
+      opacity: 0.85;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
   }
 
   .preview-sticker {
-    position: absolute;
-    top: 20%;
-    right: 20%;
-    font-size: 2.5rem;
-    pointer-events: none;
+    opacity: 0.9;
   }
 
   .sticker-panel {
@@ -223,6 +266,49 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.8rem;
+  }
+
+  .design-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    label,
+    .design-size-control {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    select {
+      width: 100%;
+      padding: 0.65rem;
+      border: 1px solid $border;
+      border-radius: 0.65rem;
+      background: $white;
+      color: $ink;
+      font: inherit;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: $purple;
+    }
+  }
+
+  .design-size-control {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+
+    input {
+      width: 100%;
+      accent-color: $purple;
+    }
   }
 
   .customize-tool {
@@ -375,6 +461,119 @@
     }
   }
 
+  .shirt-order-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid $border;
+
+    h2 {
+      grid-column: 1 / -1;
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    > label {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    > select {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid $border;
+      border-radius: 0.7rem;
+      background: $white;
+      color: $ink;
+      font: inherit;
+    }
+  }
+
+  .shirt-quantity-control {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+
+    > div {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    button {
+      display: grid;
+      width: 2.2rem;
+      height: 2.2rem;
+      place-items: center;
+      border: 1px solid $border;
+      border-radius: 50%;
+      background: $white;
+      color: $ink;
+      font: inherit;
+      cursor: pointer;
+
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+      }
+    }
+
+    output {
+      min-width: 1.5rem;
+      text-align: center;
+    }
+  }
+
+  .shirt-order-total {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: $purple;
+    font-weight: 800;
+    text-align: right;
+  }
+
+  .add-to-cart-btn {
+    display: flex;
+    grid-column: 1 / -1;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid $purple;
+    border-radius: 0.8rem;
+    background: $purple;
+    color: $white;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 180ms ease;
+
+    &:hover:not(:disabled) {
+      background: $purple-dark;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
+
+  .cart-notice {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: $purple;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
   .customize-product-details {
     display: flex;
     align-items: center;
@@ -431,6 +630,10 @@
     .preview-shirt {
       max-height: 22rem;
     }
+
+    .preview-shirt-stage {
+      max-height: 22rem;
+    }
   }
 
   @media (max-width: 480px) {
@@ -481,12 +684,8 @@
       max-height: 19rem;
     }
 
-    .preview-text {
-      font-size: 1.1rem;
-    }
-
-    .preview-sticker {
-      font-size: 1.8rem;
+    .preview-shirt-stage {
+      max-height: 19rem;
     }
 
     .sticker-panel {

@@ -1,7 +1,12 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 
-export default function ProductGallery({ products = [] }) {
+export default function ProductGallery({
+  products = [],
+  title = "Explore Our Designs",
+  description = "Find the perfect style that matches your vibe ♥",
+}) {
   const [showAll, setShowAll] = useState(false);
+  const titleId = useId();
   const visibleProducts = showAll ? products : products.slice(0, 4);
 
   if (products.length === 0) {
@@ -9,11 +14,11 @@ export default function ProductGallery({ products = [] }) {
   }
 
   return (
-    <section className="gallery-section" aria-labelledby="gallery-title">
+    <section className="gallery-section" aria-labelledby={titleId}>
       <header className="gallery-header">
         <div>
-          <h2 id="gallery-title">Explore Our Designs</h2>
-          <p>Find the perfect style that matches your vibe ♥</p>
+          <h2 id={titleId}>{title}</h2>
+          <p>{description}</p>
         </div>
       </header>
 

@@ -1,6 +1,5 @@
 import {
   forwardRef,
-  useEffect,
   useImperativeHandle,
   useRef,
   useState,
@@ -8,7 +7,7 @@ import {
 import { ImagePlus, X } from "lucide-react";
 
 const ImageUploadTool = forwardRef(function ImageUploadTool(
-  { onImageChange },
+  { onImageChange, imageSize, onImageSizeChange },
   forwardedRef,
 ) {
   const inputRef = useRef(null);
@@ -23,14 +22,6 @@ const ImageUploadTool = forwardRef(function ImageUploadTool(
     [],
   );
 
-  useEffect(() => {
-    if (!uploadedImage) {
-      return undefined;
-    }
-
-    return () => URL.revokeObjectURL(uploadedImage.url);
-  }, [uploadedImage]);
-
   const handleUpload = (event) => {
     const file = event.target.files[0];
     if (!file) {
@@ -43,11 +34,26 @@ const ImageUploadTool = forwardRef(function ImageUploadTool(
       return;
     }
 
-    const image = { name: file.name, url: URL.createObjectURL(file) };
-    setUploadError("");
-    setUploadedImage(image);
-    onImageChange(image);
-    event.target.value = "";
+    const input = event.currentTarget;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result !== "string") {
+        setUploadError("Unable to read this image. Please try another file.");
+        input.value = "";
+        return;
+      }
+
+      const image = { name: file.name, url: reader.result };
+      setUploadError("");
+      setUploadedImage(image);
+      onImageChange(image);
+      input.value = "";
+    };
+    reader.onerror = () => {
+      setUploadError("Unable to read this image. Please try another file.");
+      input.value = "";
+    };
+    reader.readAsDataURL(file);
   };
 
   const removeImage = () => {
@@ -81,19 +87,34 @@ const ImageUploadTool = forwardRef(function ImageUploadTool(
       )}
 
       {uploadedImage && (
-        <div className="uploaded-image-info">
-          <span>
-            <ImagePlus size={16} aria-hidden="true" />
-            {uploadedImage.name}
-          </span>
-          <button
-            type="button"
-            onClick={removeImage}
-            aria-label="Remove uploaded image"
-          >
-            <X size={18} aria-hidden="true" />
-          </button>
-        </div>
+        <>
+          <div className="uploaded-image-info">
+            <span>
+              <ImagePlus size={16} aria-hidden="true" />
+              {uploadedImage.name}
+            </span>
+            <button
+              type="button"
+              onClick={removeImage}
+              aria-label="Remove uploaded image"
+            >
+              <X size={18} aria-hidden="true" />
+            </button>
+          </div>
+          <label className="design-size-control">
+            Image size
+            <input
+              type="range"
+              min="10"
+              max="50"
+              step="1"
+              value={imageSize}
+              onChange={(event) =>
+                onImageSizeChange(Number(event.target.value))
+              }
+            />
+          </label>
+        </>
       )}
     </div>
   );

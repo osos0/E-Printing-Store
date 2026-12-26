@@ -1,8 +1,19 @@
+jest.mock("react-router-dom", () => ({
+  Link: ({ children, to, ...props }) =>
+    require("react").createElement("a", { href: to, ...props }, children),
+}));
+
 import { fireEvent, render, screen, within } from "@testing-library/react";
+import { Provider } from "react-redux";
 import Navbar from "../components/Navbar";
+import { createAppStore } from "../store/store";
 
 test("opens the mobile navigation and closes it after selecting a link", () => {
-  render(<Navbar />);
+  render(
+    <Provider store={createAppStore()}>
+      <Navbar />
+    </Provider>,
+  );
 
   fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
   expect(

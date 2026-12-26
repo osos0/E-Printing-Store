@@ -13,12 +13,14 @@ const products = TshirtsType.map((product) => ({
 export default function Tshirts() {
   return (
     <>
-      <ProductCatalog
-        title="T-Shirts"
-        description="Find your favorite custom-printed T-shirt"
-        products={products}
-        showCart={false}
-      />
+      <div className="tshirts-catalog">
+        <ProductCatalog
+          title="T-Shirts"
+          description="Find your favorite custom-printed T-shirt"
+          products={products}
+          showCart={false}
+        />
+      </div>
       <GalleryTshirts />
     </>
   );

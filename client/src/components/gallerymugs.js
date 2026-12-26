@@ -9,5 +9,11 @@ const products = Array.from({ length: 8 }, (_, index) => ({
 }));
 
 export default function GalleryMugs() {
-  return <ProductGallery products={products} />;
+  return (
+    <ProductGallery
+      products={products}
+      title="Mug Designs"
+      description="Explore designs for your custom mug"
+    />
+  );
 }

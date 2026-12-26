@@ -3,3 +3,7 @@
 .category-page--mugs {
   @include category-page.styles;
 }
+
+.mugs-catalog .product-card:hover .product-image img {
+  transform: none;
+}

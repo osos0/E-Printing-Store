@@ -7,10 +7,10 @@ const categoryPages = [
   [
     "Mugs",
     Mugs,
-    8,
-    "Stainless Steel Mug",
+    6,
+    "Classic Cup",
     "Mug Gallery Design 1",
-    "View Custom Mug",
+    "View Classic Mug",
     "/shop/mugs/Mugs/Standard/1000",
   ],
   [

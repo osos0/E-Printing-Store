@@ -10,5 +10,11 @@ const products = Array.from({ length: 8 }, (_, index) => ({
 }));
 
 export default function GalleryTshirts() {
-  return <ProductGallery products={products} />;
+  return (
+    <ProductGallery
+      products={products}
+      title="T-Shirt Designs"
+      description="Explore designs for your custom T-shirt"
+    />
+  );
 }

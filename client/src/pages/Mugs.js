@@ -6,6 +6,7 @@ const products = MugsReadyMade.map((product) => ({
   ...product,
   name: product.desc,
   image: product.img,
+  imageAlt: product.imageAlt,
   href: `/shop/mugs/${encodeURIComponent(product.gender)}/${encodeURIComponent(
     product.typo
   )}/${product.id}`,
@@ -14,12 +15,14 @@ const products = MugsReadyMade.map((product) => ({
 export default function Mugs() {
   return (
     <>
-      <ProductCatalog
-        title="Mugs"
-        description="Make every coffee break yours with our custom-printed mugs."
-        products={products}
-        showCart={false}
-      />
+      <div className="mugs-catalog">
+        <ProductCatalog
+          title="Mugs"
+          description="Make every coffee break yours with our custom-printed mugs."
+          products={products}
+          showCart={false}
+        />
+      </div>
       <GalleryMugs />
     </>
   );

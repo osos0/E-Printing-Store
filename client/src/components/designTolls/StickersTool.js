@@ -7,6 +7,8 @@ export default function StickersTool({
   selectedSticker,
   onSelect,
   onClose,
+  stickerSize,
+  onStickerSizeChange,
   stickers = defaultStickers,
 }) {
   if (!isOpen) {
@@ -34,6 +36,21 @@ export default function StickersTool({
           </button>
         ))}
       </div>
+      {selectedSticker && (
+        <label className="design-size-control">
+          Sticker size
+          <input
+            type="range"
+            min="100"
+            max="400"
+            step="10"
+            value={stickerSize}
+            onChange={(event) =>
+              onStickerSizeChange(Number(event.target.value))
+            }
+          />
+        </label>
+      )}
     </section>
   );
 }
