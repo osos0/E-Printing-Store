@@ -219,12 +219,19 @@
     box-shadow: 0 4px 15px rgba($ink, 0.05);
   }
 
-  .customize-action-buttons {
+  .customize-tools-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.8rem;
+  }
 
-    button {
+  .customize-tool {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.8rem;
+
+    > button {
       display: flex;
       min-height: 3rem;
       align-items: center;
@@ -243,26 +250,26 @@
         opacity: 0.6;
       }
     }
+  }
 
-    .add-text-btn {
-      border: 1px solid $purple;
-      background: $purple;
-      color: $white;
+  .add-text-btn {
+    border: 1px solid $purple;
+    background: $purple;
+    color: $white;
 
-      &:hover:not(:disabled) {
-        background: $purple-dark;
-      }
+    &:hover:not(:disabled) {
+      background: $purple-dark;
     }
+  }
 
-    .upload-image-btn {
-      border: 1px solid $border;
-      background: $white;
-      color: $ink;
+  .upload-image-btn {
+    border: 1px solid $border;
+    background: $white;
+    color: $ink;
 
-      &:hover {
-        border-color: $purple;
-        color: $purple;
-      }
+    &:hover {
+      border-color: $purple;
+      color: $purple;
     }
   }
 
@@ -494,10 +501,10 @@
       padding: 1rem;
     }
 
-    .customize-action-buttons {
+    .customize-tools-grid {
       gap: 0.5rem;
 
-      button {
+      .customize-tool > button {
         font-size: 0.75rem;
       }
     }

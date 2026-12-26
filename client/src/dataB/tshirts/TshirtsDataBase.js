@@ -1,5 +1,7 @@
+import Tshirts from "../../pages/Tshirts";
+
 const Tshirts = {
-  Men: [
+  Tshirt: [
     {
       id: 1000, // أرقام بالآلاف للرجال
       img: require("../../imgs/tshirts/tshirt1.webp"),
@@ -34,7 +36,7 @@ const Tshirts = {
       sizes: ["XS", "S", "M", "L", "XL", "XXL", "3XL"],
     },
   ],
-  Woman: [
+  hody: [
     {
       id: 2000, // أرقام بالآلاف للنساء
       img: require("../../imgs/tshirts/womantshirt1.webp"),
@@ -58,7 +60,7 @@ const Tshirts = {
       sizes: ["XS", "S", "M", "L", "XL", "XXL", "3XL"],
     },
   ],
-  Kids: [
+  polo: [
     {
       id: 3000, // أرقام بالآلاف للأطفال
       img: require("../../imgs/tshirts/kidstshirt1.webp"),

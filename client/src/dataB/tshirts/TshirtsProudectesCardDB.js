@@ -1,8 +1,8 @@
 const TshirtsType = [
   {
     id: 1,
-    img: require("../../imgs/01-tshirts/proudecteTypes/you-Design-here.jpg"),
-    name: "Your Design Here",
+    img: require("../../imgs/01-tshirts/type/whitetshirt-noBG.png"),
+    name: "T-shirt",
     price: 19.99,
     gender: "MAN",
     desc: "Classic TSHIRT",
@@ -11,8 +11,8 @@ const TshirtsType = [
   },
   {
     id: 2,
-    img: require("../../imgs/01-tshirts/proudecteTypes/01.png"),
-    name: "T-Shirt Design 01",
+    img: require("../../imgs/01-tshirts/type/hody-noBG.png"),
+    name: "Hody",
     price: 19.99,
     gender: "MAN",
     desc: "Classic TSHIRT",
@@ -21,8 +21,8 @@ const TshirtsType = [
   },
   {
     id: 3,
-    img: require("../../imgs/01-tshirts/proudecteTypes/02.png"),
-    name: "T-Shirt Design 02",
+    img: require("../../imgs/01-tshirts/type/polo-noBG.png"),
+    name: "Polo",
     price: 21.99,
     gender: "MAN",
     desc: "Classic TSHIRT",

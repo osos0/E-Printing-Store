@@ -1,16 +1,27 @@
 jest.mock("react-router-dom", () => ({
   Link: ({ children }) => children,
-  useParams: () => ({ gender: "MAN", typo: "Standard", id: "1" }),
+  useParams: jest.fn(() => ({ gender: "MAN", typo: "Standard", id: "1" })),
 }));
 
 import { fireEvent, render, screen, within } from "@testing-library/react";
+import { useParams } from "react-router-dom";
+import TshirtsType from "../dataB/tshirts/TshirtsProudectesCardDB";
 import TshirtsDynamic from "../pages/TshirtsDynamic";
+
+beforeEach(() => {
+  useParams.mockReturnValue({ gender: "MAN", typo: "Standard", id: "1" });
+});
 
 test("customizes the T-shirt preview with text, colors, stickers, and wishlist", () => {
   render(<TshirtsDynamic />);
 
+  const uploadInput = screen.getByLabelText("Upload an image for your design");
+  const openPicker = jest.spyOn(uploadInput, "click").mockImplementation(() => {});
+  fireEvent.click(screen.getByRole("button", { name: "Image" }));
+  expect(openPicker).toHaveBeenCalledTimes(1);
+
   expect(
-    screen.getByRole("heading", { name: "Customize Your Design Here" })
+    screen.getByRole("heading", { name: "Customize T-shirt" })
   ).toBeTruthy();
 
   fireEvent.change(screen.getByRole("textbox", { name: "Text for your design" }), {
@@ -57,4 +68,14 @@ test("rejects non-image uploads and previews accepted images", () => {
     screen.getByRole("img", { name: "Uploaded design preview" }).getAttribute("src")
   ).toBe("blob:shirt-design");
   expect(screen.getByText("design.png")).toBeTruthy();
+});
+
+test("shows the selected catalog product in the live preview", () => {
+  useParams.mockReturnValue({ gender: "MAN", typo: "Standard", id: "2" });
+
+  render(<TshirtsDynamic />);
+
+  expect(
+    screen.getByRole("img", { name: "Hody T-shirt preview" }).getAttribute("src")
+  ).toBe(TshirtsType[1].img);
 });
