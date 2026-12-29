@@ -1,4 +1,5 @@
 import { ShoppingCart } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { selectCartCount } from "../store/cartSlice";
 import BrandIcon from "./BrandIcon";
@@ -8,10 +9,10 @@ export default function FloatingActions() {
 
   return (
     <aside className="floating-actions" aria-label="Quick actions">
-      <div
+      <Link
         className="floating-actions__button floating-actions__button--cart"
-        role="img"
-        aria-label={`Cart shortcut, ${cartCount} items`}
+        to="/cart"
+        aria-label={`Your Cart, ${cartCount} items`}
         title="Cart"
       >
         <ShoppingCart size={24} aria-hidden="true" />
@@ -20,7 +21,7 @@ export default function FloatingActions() {
             {cartCount}
           </span>
         )}
-      </div>
+      </Link>
 
       <div
         className="floating-actions__button floating-actions__button--whatsapp"

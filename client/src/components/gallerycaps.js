@@ -1,5 +1,5 @@
 import ProductGallery from "./ProductGallery";
-import galleryImage from "../imgs/03-caps/gallery/02.jpg";
+import galleryImage from "../imgs/03-caps/gallery/01.jpg";
 
 const products = Array.from({ length: 8 }, (_, index) => ({
   id: index + 1,

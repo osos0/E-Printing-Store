@@ -7,6 +7,12 @@
   color: $ink;
   font-family: Inter, "Segoe UI", Arial, sans-serif;
 
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
   .cart-header {
     display: flex;
     align-items: center;
@@ -382,7 +388,7 @@
     }
 
     .cart-item-actions {
-      grid-column: 2;
+      grid-column: 1 / -1;
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
@@ -390,6 +396,31 @@
 
     .cart-quantity-control {
       gap: 0.35rem;
+    }
+
+    .cart-preview-backdrop {
+      padding: 0.5rem;
+    }
+
+    .cart-preview-dialog {
+      width: 100%;
+      max-height: 90dvh;
+      padding: 0.75rem;
+    }
+
+    .cart-preview-dialog > header {
+      gap: 0.5rem;
+
+      h2 {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+    }
+
+    .cart-design-preview--large {
+      width: min(100%, calc(100dvh - 9rem));
+      max-width: 100%;
+      margin: 0 auto;
     }
 
     .cart-summary {

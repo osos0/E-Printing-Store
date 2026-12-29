@@ -13,6 +13,8 @@ import Caps from "./pages/Caps";
 import CapsDynamic from "./pages/CapsDynamic";
 import GirlBags from "./pages/GirlBags";
 import GirlBagsDynamic from "./pages/GirlBagsDynamic";
+import Collactions from "./pages/collactions";
+import CollactionsDynamic from "./pages/collactionsDynamic";
 import Cart from "./pages/Cart";
 
 function App() {
@@ -41,6 +43,11 @@ function App() {
         <Route
           path="/shop/girl-bags/:gender/:typo/:id"
           element={<GirlBagsDynamic />}
+        />
+        <Route path="/shop/collaactions" element={<Collactions />} />
+        <Route
+          path="/shop/collaactions/:gender/:typo/:id"
+          element={<CollactionsDynamic />}
         />
         <Route path="/cart" element={<Cart />} />
       </Routes>

@@ -99,3 +99,20 @@ test("uses the item category in cart image and quantity labels", () => {
   ).toBeTruthy();
   expect(screen.getByRole("button", { name: "Add one Mug" })).toBeTruthy();
 });
+
+test("keeps the cart image preview at the image's natural aspect ratio", () => {
+  renderCart();
+  const shirtImage = screen.getByRole("img", {
+    name: "T-shirt T-shirt with custom design",
+  });
+  Object.defineProperties(shirtImage, {
+    naturalWidth: { configurable: true, value: 1 },
+    naturalHeight: { configurable: true, value: 2 },
+  });
+
+  fireEvent.load(shirtImage);
+
+  const stage = shirtImage.parentElement;
+  expect(stage.style.width).toBe("50%");
+  expect(stage.style.aspectRatio).toBe("0.5");
+});

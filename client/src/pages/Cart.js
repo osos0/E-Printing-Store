@@ -29,7 +29,6 @@ function CartDesignPreview({ item, size = "thumbnail" }) {
         className="cart-design-stage"
         style={{
           width: `${Math.min(100, shirtAspectRatio * 100)}%`,
-          height: `${Math.min(100, 100 / shirtAspectRatio)}%`,
           aspectRatio: shirtAspectRatio,
         }}
       >

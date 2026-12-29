@@ -1,3 +1,8 @@
+jest.mock("react-router-dom", () => ({
+  Link: ({ children, to, ...props }) =>
+    require("react").createElement("a", { href: to, ...props }, children),
+}));
+
 import { act, render, screen } from "@testing-library/react";
 import { Provider } from "react-redux";
 import FloatingActions from "../components/FloatingActions";
@@ -15,7 +20,7 @@ test("shows the four social icons without linking to external pages", () => {
   expect(container.querySelectorAll("a")).toHaveLength(0);
 });
 
-test("shows the Redux cart count on the floating cart icon without linking", async () => {
+test("links the floating cart icon to Your Cart and shows the Redux cart count", async () => {
   const store = createAppStore();
   const { container } = render(
     <Provider store={store}>
@@ -23,7 +28,8 @@ test("shows the Redux cart count on the floating cart icon without linking", asy
     </Provider>,
   );
 
-  expect(screen.getByRole("img", { name: "Cart shortcut, 0 items" })).toBeTruthy();
+  const cartLink = screen.getByRole("link", { name: "Your Cart, 0 items" });
+  expect(cartLink.getAttribute("href")).toBe("/cart");
   expect(
     container.querySelector(".floating-actions__cart-count"),
   ).toBeNull();
@@ -40,7 +46,7 @@ test("shows the Redux cart count on the floating cart icon without linking", asy
   });
 
   expect(
-    await screen.findByRole("img", { name: "Cart shortcut, 3 items" }),
+    await screen.findByRole("link", { name: "Your Cart, 3 items" }),
   ).toBeTruthy();
   expect(
     container.querySelector(".floating-actions__cart-count").textContent,
@@ -48,5 +54,5 @@ test("shows the Redux cart count on the floating cart icon without linking", asy
   expect(
     screen.getByRole("img", { name: "WhatsApp shortcut, not connected" }),
   ).toBeTruthy();
-  expect(container.querySelectorAll("a")).toHaveLength(0);
+  expect(container.querySelectorAll("a")).toHaveLength(1);
 });

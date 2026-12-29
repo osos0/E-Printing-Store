@@ -11,6 +11,8 @@ const shopLinks = [
   { label: "T-Shirts", href: "/shop/t-shirts" },
   { label: "Mugs", href: "/shop/mugs" },
   { label: "Caps & Hoodies", href: "/shop/accessories" },
+  { label: "Girl Bags", href: "/shop/girl-bags" },
+  { label: "Collactions", href: "/shop/collaactions" },
 ];
 
 const helpLinks = [

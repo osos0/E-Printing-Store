@@ -122,6 +122,7 @@ function DraggableDesign({
 export default function DesignPreview({
   shirtSrc,
   shirtAlt,
+  productLabel = "T-shirt",
   textDesign,
   onTextPositionChange,
   uploadedImage,
@@ -137,7 +138,7 @@ export default function DesignPreview({
         <img className="preview-shirt" src={shirtSrc} alt={shirtAlt} />
         <div
           className="preview-design-layer"
-          aria-label="T-shirt print area"
+          aria-label={`${productLabel} print area`}
           style={{
             maskImage: `url("${shirtSrc}")`,
             WebkitMaskImage: `url("${shirtSrc}")`,
