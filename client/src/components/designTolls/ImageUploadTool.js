@@ -1,26 +1,14 @@
-import {
-  forwardRef,
-  useImperativeHandle,
-  useRef,
-  useState,
-} from "react";
+import { useRef, useState } from "react";
 import { ImagePlus, X } from "lucide-react";
 
-const ImageUploadTool = forwardRef(function ImageUploadTool(
-  { onImageChange, imageSize, onImageSizeChange },
-  forwardedRef,
-) {
+export default function ImageUploadTool({
+  image,
+  onImageChange,
+  imageSize,
+  onImageSizeChange,
+}) {
   const inputRef = useRef(null);
-  const [uploadedImage, setUploadedImage] = useState(null);
   const [uploadError, setUploadError] = useState("");
-
-  useImperativeHandle(
-    forwardedRef,
-    () => ({
-      open: () => inputRef.current?.click(),
-    }),
-    [],
-  );
 
   const handleUpload = (event) => {
     const file = event.target.files[0];
@@ -45,7 +33,6 @@ const ImageUploadTool = forwardRef(function ImageUploadTool(
 
       const image = { name: file.name, url: reader.result };
       setUploadError("");
-      setUploadedImage(image);
       onImageChange(image);
       input.value = "";
     };
@@ -57,7 +44,6 @@ const ImageUploadTool = forwardRef(function ImageUploadTool(
   };
 
   const removeImage = () => {
-    setUploadedImage(null);
     onImageChange(null);
   };
 
@@ -86,12 +72,12 @@ const ImageUploadTool = forwardRef(function ImageUploadTool(
         </p>
       )}
 
-      {uploadedImage && (
+      {image && (
         <>
           <div className="uploaded-image-info">
             <span>
               <ImagePlus size={16} aria-hidden="true" />
-              {uploadedImage.name}
+              {image.name}
             </span>
             <button
               type="button"
@@ -118,6 +104,4 @@ const ImageUploadTool = forwardRef(function ImageUploadTool(
       )}
     </div>
   );
-});
-
-export default ImageUploadTool;
+}

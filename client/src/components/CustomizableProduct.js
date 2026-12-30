@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { addCartItem } from "../store/cartSlice";
 import DesignPreview from "./designTolls/DesignPreview";
+import DesignLibraryTool from "./designTolls/DesignLibraryTool";
 import ImageUploadTool from "./designTolls/ImageUploadTool";
 import StickersTool from "./designTolls/StickersTool";
 import TextTool from "./designTolls/TextTool";
@@ -31,7 +32,6 @@ export default function CustomizableProduct({
   );
   const currentProductType = product?.productType || productType;
   const textInputRef = useRef(null);
-  const imageUploadRef = useRef(null);
   const sizeInputId = useId();
   const [selectedColor, setSelectedColor] = useState(null);
   const [selectedSize, setSelectedSize] = useState("");
@@ -78,11 +78,6 @@ export default function CustomizableProduct({
   const defaultColor = availableColors[0];
   const previewImage = selectedColor?.image || defaultColor?.image || product.img;
   const previewColor = selectedColor?.name || defaultColor?.name || "Default";
-
-  const openUploadPicker = () => {
-    setActiveTool("image");
-    imageUploadRef.current?.open();
-  };
 
   const handleAddToCart = () => {
     const size = availableSizes.includes(selectedSize)
@@ -153,7 +148,14 @@ export default function CustomizableProduct({
               <Type size={20} aria-hidden="true" />
               <span>Text</span>
             </button>
-            <button type="button" onClick={openUploadPicker}>
+            <button
+              type="button"
+              className={activeTool === "image" ? "active" : ""}
+              onClick={() =>
+                setActiveTool((tool) => (tool === "image" ? "" : "image"))
+              }
+              aria-pressed={activeTool === "image"}
+            >
               <ImagePlus size={20} aria-hidden="true" />
               <span>Image</span>
             </button>
@@ -203,34 +205,20 @@ export default function CustomizableProduct({
               setStickerDesign((current) => ({ ...current, size }))
             }
           />
+          <DesignLibraryTool
+            isOpen={activeTool === "image"}
+            onSelect={(image) => {
+              setUploadedImage(image);
+              setActiveTool("");
+            }}
+            onClose={() => setActiveTool("")}
+          />
         </section>
 
         <section
           className="customize-options"
           aria-label="Customization options"
         >
-          <div className="customize-tools-grid">
-            <TextTool
-              ref={textInputRef}
-              design={textDesign}
-              onDesignChange={(changes) =>
-                setTextDesign((current) => ({ ...current, ...changes }))
-              }
-              onAddText={(text) => {
-                setTextDesign((current) => ({ ...current, text }));
-                setActiveTool("text");
-              }}
-            />
-            <ImageUploadTool
-              ref={imageUploadRef}
-              onImageChange={setUploadedImage}
-              imageSize={imageDesign.size}
-              onImageSizeChange={(size) =>
-                setImageDesign((current) => ({ ...current, size }))
-              }
-            />
-          </div>
-
           {availableColors.length > 0 && (
             <div className="shirt-color-section">
               <h2>Choose a {currentProductType.toLowerCase()} color</h2>
@@ -258,6 +246,28 @@ export default function CustomizableProduct({
               </div>
             </div>
           )}
+
+          <div className="customize-tools-grid">
+            <TextTool
+              ref={textInputRef}
+              design={textDesign}
+              onDesignChange={(changes) =>
+                setTextDesign((current) => ({ ...current, ...changes }))
+              }
+              onAddText={(text) => {
+                setTextDesign((current) => ({ ...current, text }));
+                setActiveTool("text");
+              }}
+            />
+            <ImageUploadTool
+              image={uploadedImage}
+              onImageChange={setUploadedImage}
+              imageSize={imageDesign.size}
+              onImageSizeChange={(size) =>
+                setImageDesign((current) => ({ ...current, size }))
+              }
+            />
+          </div>
 
           <section className="shirt-order-section" aria-label="Order details">
             <h2>Order details</h2>

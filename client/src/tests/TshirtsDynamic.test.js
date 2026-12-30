@@ -28,10 +28,16 @@ const renderWithStore = (ui) => {
 test("customizes the T-shirt preview with text, colors, stickers, and wishlist", () => {
   renderWithStore(<TshirtsDynamic />);
 
-  const uploadInput = screen.getByLabelText("Upload an image for your design");
-  const openPicker = jest.spyOn(uploadInput, "click").mockImplementation(() => {});
   fireEvent.click(screen.getByRole("button", { name: "Image" }));
-  expect(openPicker).toHaveBeenCalledTimes(1);
+  expect(
+    screen.getByRole("region", { name: "Choose a design image" }),
+  ).toBeTruthy();
+  fireEvent.click(
+    screen.getByRole("button", { name: "Add Animals 001 design" }),
+  );
+  expect(
+    screen.getByRole("img", { name: "Selected design artwork" }).getAttribute("src"),
+  ).toMatch(/001\.png$/);
 
   expect(
     screen.getByRole("heading", { name: "Customize T-shirt" })
@@ -76,7 +82,7 @@ test("rejects non-image uploads and previews accepted images", async () => {
   });
 
   const uploadedPreview = await screen.findByRole("img", {
-    name: "Uploaded design preview",
+    name: "Selected design artwork",
   });
   expect(uploadedPreview.getAttribute("src")).toMatch(
     /^data:image\/png;base64,/,
@@ -87,7 +93,7 @@ test("rejects non-image uploads and previews accepted images", async () => {
     target: { value: "40" },
   });
   expect(
-    screen.getByRole("button", { name: "Move uploaded design" }).style.width
+    screen.getByRole("button", { name: "Move design image" }).style.width
   ).toBe("40%");
 });
 
@@ -145,9 +151,39 @@ test("styles, resizes, and moves text and sticker designs", () => {
   fireEvent.change(screen.getByLabelText("Sticker size"), {
     target: { value: "300" },
   });
+  const stickerDesign = screen.getByRole("button", {
+    name: "Move sticker design",
+  });
   expect(
-    screen.getByRole("button", { name: "Move sticker design" }).style.fontSize
+    stickerDesign.style.fontSize
   ).toBe("300%");
+
+  const stickerStage = stickerDesign.parentElement;
+  jest.spyOn(stickerStage, "getBoundingClientRect").mockReturnValue({
+    left: 0,
+    top: 0,
+    right: 200,
+    bottom: 300,
+    width: 200,
+    height: 300,
+  });
+  jest.spyOn(stickerDesign, "getBoundingClientRect").mockReturnValue({
+    left: 80,
+    top: 140,
+    right: 120,
+    bottom: 160,
+    width: 40,
+    height: 20,
+  });
+
+  fireEvent.keyDown(stickerDesign, { key: "ArrowLeft" });
+  expect(Number.parseFloat(stickerDesign.style.left)).toBeLessThan(50);
+  fireEvent.keyDown(stickerDesign, { key: "ArrowUp" });
+  expect(Number.parseFloat(stickerDesign.style.top)).toBeLessThan(50);
+  fireEvent.keyDown(stickerDesign, { key: "ArrowRight" });
+  expect(Number.parseFloat(stickerDesign.style.left)).toBeGreaterThan(48);
+  fireEvent.keyDown(stickerDesign, { key: "ArrowDown" });
+  expect(Number.parseFloat(stickerDesign.style.top)).toBeGreaterThan(48);
 });
 
 test("shows the selected catalog product in the live preview", () => {

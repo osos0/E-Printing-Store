@@ -48,7 +48,7 @@ test("shows customized cart items, totals, and checkout action", () => {
   expect(screen.getByRole("heading", { name: "Your Cart" })).toBeTruthy();
   expect(screen.getByText(/Color: Red.*Size: XL/)).toBeTruthy();
   expect(screen.getByText("Text design: Team print")).toBeTruthy();
-  expect(screen.getByText("Uploaded design: logo.png")).toBeTruthy();
+  expect(screen.getByText("Design image: logo.png")).toBeTruthy();
   expect(screen.getByText("Sticker: ⭐")).toBeTruthy();
   expect(screen.getAllByText("$39.98")).toHaveLength(2);
   expect(store.getState().cart.items).toHaveLength(1);

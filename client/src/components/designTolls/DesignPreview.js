@@ -162,13 +162,13 @@ export default function DesignPreview({
           )}
           {uploadedImage && (
             <DraggableDesign
-              label="Move uploaded design"
+              label="Move design image"
               className="preview-image-design"
               position={imageDesign}
               onPositionChange={onImagePositionChange}
               style={{ width: `${imageDesign.size}%` }}
             >
-              <img src={uploadedImage.url} alt="Uploaded design preview" />
+              <img src={uploadedImage.url} alt="Selected design artwork" />
             </DraggableDesign>
           )}
           {selectedSticker && (

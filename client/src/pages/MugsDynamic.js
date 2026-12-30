@@ -12,6 +12,7 @@ import {
 import MugsReadyMade from "../dataB/mugs/MugsProudectesCardDB";
 import { addCartItem } from "../store/cartSlice";
 import DesignPreview from "../components/designTolls/DesignPreview";
+import DesignLibraryTool from "../components/designTolls/DesignLibraryTool";
 import ImageUploadTool from "../components/designTolls/ImageUploadTool";
 import StickersTool from "../components/designTolls/StickersTool";
 import TextTool from "../components/designTolls/TextTool";
@@ -48,7 +49,6 @@ export default function MugsDynamic() {
       item.gender === gender && item.typo === typo && String(item.id) === id,
   );
   const textInputRef = useRef(null);
-  const imageUploadRef = useRef(null);
   const [selectedColor, setSelectedColor] = useState(null);
   const [selectedSize, setSelectedSize] = useState("");
   const [quantity, setQuantity] = useState(1);
@@ -90,11 +90,6 @@ export default function MugsDynamic() {
   );
   const availableSizes = product.sizes || [];
   const productType = product.gender === "Mugs" ? "Mug" : product.gender;
-
-  const openUploadPicker = () => {
-    setActiveTool("image");
-    imageUploadRef.current?.open();
-  };
 
   const handleAddToCart = () => {
     const size = availableSizes.includes(selectedSize)
@@ -166,7 +161,14 @@ export default function MugsDynamic() {
               <Type size={20} aria-hidden="true" />
               <span>Text</span>
             </button>
-            <button type="button" onClick={openUploadPicker}>
+            <button
+              type="button"
+              className={activeTool === "image" ? "active" : ""}
+              onClick={() =>
+                setActiveTool((tool) => (tool === "image" ? "" : "image"))
+              }
+              aria-pressed={activeTool === "image"}
+            >
               <ImagePlus size={20} aria-hidden="true" />
               <span>Image</span>
             </button>
@@ -215,34 +217,20 @@ export default function MugsDynamic() {
               setStickerDesign((current) => ({ ...current, size }))
             }
           />
+          <DesignLibraryTool
+            isOpen={activeTool === "image"}
+            onSelect={(image) => {
+              setUploadedImage(image);
+              setActiveTool("");
+            }}
+            onClose={() => setActiveTool("")}
+          />
         </section>
 
         <section
           className="customize-options"
           aria-label="Customization options"
         >
-          <div className="customize-tools-grid">
-            <TextTool
-              ref={textInputRef}
-              design={textDesign}
-              onDesignChange={(changes) =>
-                setTextDesign((current) => ({ ...current, ...changes }))
-              }
-              onAddText={(text) => {
-                setTextDesign((current) => ({ ...current, text }));
-                setActiveTool("text");
-              }}
-            />
-            <ImageUploadTool
-              ref={imageUploadRef}
-              onImageChange={setUploadedImage}
-              imageSize={imageDesign.size}
-              onImageSizeChange={(size) =>
-                setImageDesign((current) => ({ ...current, size }))
-              }
-            />
-          </div>
-
           <div className="shirt-color-section">
             <h2>Choose a {productType.toLowerCase()} color</h2>
             <div className="shirt-colors" aria-label={`${productType} colors`}>
@@ -262,6 +250,28 @@ export default function MugsDynamic() {
                 />
               ))}
             </div>
+          </div>
+
+          <div className="customize-tools-grid">
+            <TextTool
+              ref={textInputRef}
+              design={textDesign}
+              onDesignChange={(changes) =>
+                setTextDesign((current) => ({ ...current, ...changes }))
+              }
+              onAddText={(text) => {
+                setTextDesign((current) => ({ ...current, text }));
+                setActiveTool("text");
+              }}
+            />
+            <ImageUploadTool
+              image={uploadedImage}
+              onImageChange={setUploadedImage}
+              imageSize={imageDesign.size}
+              onImageSizeChange={(size) =>
+                setImageDesign((current) => ({ ...current, size }))
+              }
+            />
           </div>
 
           <section className="shirt-order-section" aria-label="Order details">

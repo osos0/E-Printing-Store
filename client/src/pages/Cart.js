@@ -70,7 +70,7 @@ function CartDesignPreview({ item, size = "thumbnail" }) {
             <img
               className="cart-design-upload"
               src={item.customization.image.url}
-              alt="Uploaded design on shirt"
+              alt="Custom design artwork"
               style={{
                 width: `${imageDesign.size}%`,
                 left: `${imageDesign.x}%`,
@@ -174,7 +174,7 @@ export default function Cart() {
                       <p>Sticker: {item.customization.sticker}</p>
                     )}
                     {item.customization?.image?.name && (
-                      <p>Uploaded design: {item.customization.image.name}</p>
+                      <p>Design image: {item.customization.image.name}</p>
                     )}
                   </div>
                   <div className="cart-item-actions">
