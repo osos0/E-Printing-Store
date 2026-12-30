@@ -3,18 +3,18 @@ import capImage from "../imgs/ShopByCategory/cap.webp";
 import mugImage from "../imgs/ShopByCategory/mug.webp";
 import girlBag from "../imgs/ShopByCategory/girlBag.webp";
 import tshirtImage from "../imgs/ShopByCategory/tshirt.webp";
-import collactionsImage from "../imgs/5-collactions/type/mobCover.png";
+import collactionsTypes from "../dataB/collaactions/collactionsProudectesCardDB";
 
 const categories = [
   { name: "T-Shirts", href: "/shop/t-shirts", image: tshirtImage },
   { name: "Mugs", href: "/shop/mugs", image: mugImage },
   { name: "Caps", href: "/shop/caps", image: capImage },
   { name: "Girl Bags", href: "/shop/girl-bags", image: girlBag },
-  {
-    name: "Collactions",
+  ...collactionsTypes.map(({ name, img }) => ({
+    name,
     href: "/shop/collaactions",
-    image: collactionsImage,
-  },
+    image: img,
+  })),
 ];
 
 export default function ShopByCategory() {

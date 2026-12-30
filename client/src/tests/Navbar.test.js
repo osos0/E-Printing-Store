@@ -31,3 +31,15 @@ test("opens the mobile navigation and closes it after selecting a link", () => {
     screen.getByRole("button", { name: "Open menu" }).getAttribute("aria-expanded")
   ).toBe("false");
 });
+
+test("links the account icon to the sign-in page", () => {
+  render(
+    <Provider store={createAppStore()}>
+      <Navbar />
+    </Provider>
+  );
+
+  expect(
+    screen.getByRole("link", { name: "My account" }).getAttribute("href")
+  ).toBe("/signin");
+});

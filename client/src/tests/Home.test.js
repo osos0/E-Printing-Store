@@ -30,3 +30,15 @@ test("shows T-shirt and mug galleries below Shop by Category", () => {
     screen.getAllByRole("list", { name: "Product designs" })
   ).toHaveLength(2);
 });
+
+test("links every collection type in Shop by Category to the collections page", () => {
+  render(<Home />);
+
+  ["Clock", "Flash Drive", "Mad", "Mobile Cover", "Notebook", "Pen"].forEach(
+    (name) => {
+      expect(
+        screen.getByRole("link", { name, exact: false }).getAttribute("href")
+      ).toBe("/shop/collaactions");
+    }
+  );
+});

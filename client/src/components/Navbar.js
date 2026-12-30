@@ -77,9 +77,9 @@ export default function Navbar() {
             {cartCount > 0 && <span className="navbar__cart-count">{cartCount}</span>}
           </Link>
 
-          <a className="navbar__icon-button navbar__account" href="/profile" aria-label="My account">
+          <Link className="navbar__icon-button navbar__account" to="/signin" aria-label="My account">
             <UserRound size={23} strokeWidth={2.1} />
-          </a>
+          </Link>
 
           <button
             className="navbar__mobile-toggle"
@@ -104,7 +104,7 @@ export default function Navbar() {
         <a href="/customize" onClick={closeMenu}><Shirt size={19} /> Customize</a>
         <a href="/offers" onClick={closeMenu}><Tag size={19} /> Offers</a>
         <a href="/about" onClick={closeMenu}><Info size={19} /> About</a>
-        <a href="/profile" onClick={closeMenu}><UserRound size={19} /> My Account</a>
+        <Link to="/signin" onClick={closeMenu}><UserRound size={19} /> My Account</Link>
       </nav>
     </header>
   );

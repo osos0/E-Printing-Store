@@ -16,6 +16,7 @@ import GirlBagsDynamic from "./pages/GirlBagsDynamic";
 import Collactions from "./pages/collactions";
 import CollactionsDynamic from "./pages/collactionsDynamic";
 import Cart from "./pages/Cart";
+import AuthPage from "./pages/AuthPage";
 
 function App() {
   return (
@@ -50,6 +51,8 @@ function App() {
           element={<CollactionsDynamic />}
         />
         <Route path="/cart" element={<Cart />} />
+        <Route path="/signin" element={<AuthPage mode="signin" />} />
+        <Route path="/signup" element={<AuthPage mode="signup" />} />
       </Routes>
       <Footer />
       <FloatingActions />
